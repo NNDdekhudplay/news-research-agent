@@ -2,7 +2,7 @@
 
 A multi-agent Python pipeline that takes a topic, searches live news, analyzes the results, and writes a structured report — all in one command.
 
-Built as a portfolio demo for freelance work. Showcases a clean 4-agent architecture using OpenAI + DuckDuckGo.
+Built as a portfolio demo for freelance work. Showcases a clean 4-agent architecture using OpenRouter + DuckDuckGo.
 
 ## Architecture
 
@@ -53,7 +53,7 @@ pip install -r requirements.txt
 ```bash
 cp .env.example .env
 ```
-Open `.env` and replace `your-key-here` with your actual OpenAI API key.
+Open `.env` and replace `your-key-here` with your actual OpenRouter API key.
 
 ## How to Run
 
@@ -71,7 +71,7 @@ The pipeline runs automatically and prints the final report in the terminal.
 ## Requirements
 
 - Python 3.10+
-- OpenAI API key (gpt-4o-mini model)
+- OpenRouter API key (get one free at [openrouter.ai](https://openrouter.ai))
 - Internet connection (for DuckDuckGo news search)
 
 ## File Structure

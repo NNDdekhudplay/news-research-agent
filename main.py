@@ -35,53 +35,47 @@ def main():
     ))
     console.print()
 
-    topic = input("Enter a topic to research: ").strip()
-    if not topic:
-        console.print("[bold red]No topic entered. Exiting.[/bold red]")
-        return
+    while True:
+        topic = input("Enter a topic to research (or 'q' to quit): ").strip()
+        if not topic or topic.lower() == "q":
+            break
 
-    console.print()
+        console.print()
 
-    # --- Step 1: OrchestratorAgent generates search queries ---
-    console.print("[bold yellow][1/4] OrchestratorAgent[/bold yellow] — Generating search queries...")
-    queries = orchestrator.generate_queries(topic)
-    for i, q in enumerate(queries, 1):
-        console.print(f"  [dim]Query {i}:[/dim] {q}")
-    console.print()
+        console.print("[bold yellow][1/4] OrchestratorAgent[/bold yellow] — Generating search queries...")
+        queries = orchestrator.generate_queries(topic)
+        for i, q in enumerate(queries, 1):
+            console.print(f"  [dim]Query {i}:[/dim] {q}")
+        console.print()
 
-    # --- Step 2: ResearcherAgent searches DuckDuckGo ---
-    console.print("[bold blue][2/4] ResearcherAgent[/bold blue] — Searching news...")
-    raw_results = researcher.search(queries)
+        console.print("[bold blue][2/4] ResearcherAgent[/bold blue] — Searching news...")
+        raw_results = researcher.search(queries)
+        if raw_results:
+            console.print(f"  Found [bold]{len(raw_results)}[/bold] articles across {len(queries)} queries.")
+        else:
+            console.print("  [yellow]Warning:[/yellow] No results returned. Proceeding with empty dataset.")
+        console.print()
 
-    if raw_results:
-        console.print(f"  Found [bold]{len(raw_results)}[/bold] articles across {len(queries)} queries.")
-    else:
-        console.print("  [yellow]Warning:[/yellow] No results returned. Proceeding with empty dataset.")
-    console.print()
+        console.print("[bold magenta][3/4] AnalystAgent[/bold magenta] — Analyzing with gpt-4o-mini...")
+        analysis = analyst.analyze(raw_results)
+        console.print(f"  Sentiment detected: [bold]{analysis.get('sentiment', 'N/A')}[/bold]")
+        console.print(f"  Key facts extracted: [bold]{len(analysis.get('key_facts', []))}[/bold]")
+        console.print(f"  Trends identified: [bold]{len(analysis.get('trends', []))}[/bold]")
+        console.print()
 
-    # --- Step 3: AnalystAgent extracts insights ---
-    console.print("[bold magenta][3/4] AnalystAgent[/bold magenta] — Analyzing with gpt-4o-mini...")
-    analysis = analyst.analyze(raw_results)
-    console.print(f"  Sentiment detected: [bold]{analysis.get('sentiment', 'N/A')}[/bold]")
-    console.print(f"  Key facts extracted: [bold]{len(analysis.get('key_facts', []))}[/bold]")
-    console.print(f"  Trends identified: [bold]{len(analysis.get('trends', []))}[/bold]")
-    console.print()
+        console.print("[bold green][4/4] WriterAgent[/bold green] — Writing report with gpt-4o-mini...")
+        report = writer.write_report(topic, analysis)
+        console.print()
 
-    # --- Step 4: WriterAgent produces the final report ---
-    console.print("[bold green][4/4] WriterAgent[/bold green] — Writing report with gpt-4o-mini...")
-    report = writer.write_report(topic, analysis)
-    console.print()
-
-    # --- Display final report ---
-    report_panel = Panel(
-        Text(report),
-        title=f"[bold white]News Research Report: {topic}[/bold white]",
-        border_style="green",
-        padding=(1, 2),
-    )
-    console.print(report_panel)
-    console.print()
-    console.print("[dim]Pipeline complete.[/dim]")
+        console.print(Panel(
+            Text(report),
+            title=f"[bold white]News Research Report: {topic}[/bold white]",
+            border_style="green",
+            padding=(1, 2),
+        ))
+        console.print()
+        console.print("[dim]Pipeline complete.[/dim]")
+        console.print()
 
 
 if __name__ == "__main__":
